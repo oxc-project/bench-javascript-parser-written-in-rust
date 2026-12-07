@@ -33,7 +33,7 @@ doctest = false
 # doctest = false
 
 [dependencies]
-oxc = "0.161.0"
+oxc = "0.162.0"
 
 swc_ecma_parser = { version = "48.1.1", features = ["typescript"] }
 swc_ecma_ast = "31.0.1"
