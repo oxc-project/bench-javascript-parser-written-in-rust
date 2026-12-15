@@ -237,9 +237,9 @@ checksum = "417bef24afe1460300965a25ff4a24b8b45ad011948302ec221e8a0a81eb2c79"
 
 [[package]]
 name = "criterion2"
-version = "3.0.5"
+version = "3.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c05b34b35eab2582f4aa64f19d973691ba520ef499916322575403c55da3b1c9"
+checksum = "efd95562f1e60d568eba4ac77e3a38677e69af64002f5d99a0ab1b9b97a0b01f"
 dependencies = [
  "bpaf",
  "cast",

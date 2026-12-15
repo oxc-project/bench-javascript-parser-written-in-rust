@@ -36,3 +36,37 @@ jobs:
         with:
           mode: simulation
           run: cargo codspeed run
+
+  seabed:
+    name: Seabed
+    # Fork PRs get no OIDC token to upload with, so skip them before building.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write # Authenticates the Seabed upload.
+    steps:
+      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1.4.2
+
+      - uses: oxc-project/setup-rust@12a52e3caf7bac9d8b9ca550a82c425ed6343aee # v1.0.18
+        with:
+          cache-key: seabed
+          save-cache: ${{ github.ref_name == 'main' }}
+
+      - name: Build benchmarks
+        id: build
+        shell: bash
+        run: |
+          # criterion2's `callgrind` feature marks each benchmark's routine, so Seabed counts only the routine.
+          benches=$(cargo build --release --benches --features criterion2/callgrind --message-format=json \
+            | jq -r 'select(.reason == "compiler-artifact" and .target.kind == ["bench"]) | .executable')
+          [[ -n $benches ]]
+          { echo 'benches<<EOF'; echo "$benches"; echo 'EOF'; } >> "$GITHUB_OUTPUT"
+
+      - name: Count instructions
+        uses: oxc-project/seabed/actions/criterion@55b60fbaead342a9d99525ca7acc892aae192e8f
+        with:
+          benchmarks: ${{ steps.build.outputs.benches }}
+          # Their routines run on rayon's threads, and Seabed counts only the thread that runs the routine.
+          exclude: /parallel$
+          repeat: 2
