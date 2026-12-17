@@ -46,7 +46,7 @@ swc_next_ecma_parser = "0.11.0"
 # biome_js_syntax = "0.5.6"
 
 num_cpus = "1.17.0"
-criterion2  = { version = "3.0.5", default-features = false }
+criterion2  = { version = "3.2.0", default-features = false }
 rayon = "1.12.0"
 mimalloc= { package = "mimalloc-safe", version = "0.2.0" }
 
