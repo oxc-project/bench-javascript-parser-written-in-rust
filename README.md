@@ -10,15 +10,6 @@ SWC Next was fastest in all six CPU cases in the latest run. In single-thread mo
 
 ## CPU
 
-### Codspeed Measurement
-
-[![CodSpeed Badge][codspeed-badge]][codspeed-url]
-
-[codspeed-badge]: https://img.shields.io/endpoint?url=https://codspeed.io/badge.json
-[codspeed-url]: https://codspeed.io/oxc-project/bench-javascript-parser-written-in-rust/benchmarks
-
-Codspeed measures performance by cpu instructions.
-
 ### MacBook Pro M3 Max, 14 cores (2026-11-17)
 
 Measured on macOS 27.0.1 with Rust 1.100.0, Oxc 0.159.0, `swc_ecma_parser` 47.0.2, SWC Next 0.7.0, `mimalloc-safe` 0.1.70 and Criterion2 3.0.5.
