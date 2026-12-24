@@ -3,6 +3,8 @@ use std::path::Path;
 use criterion::{measurement::WallTime, *};
 use rayon::prelude::*;
 
+// `system-allocator` keeps the system allocator, so Seabed's memory tool (Valgrind DHAT) sees every allocation.
+#[cfg(not(feature = "system-allocator"))]
 #[global_allocator]
 static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
 

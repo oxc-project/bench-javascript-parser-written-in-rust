@@ -38,6 +38,12 @@ jobs:
             | jq -r 'select(.reason == "compiler-artifact" and .target.kind == ["bench"]) | .executable')
           [[ -n $benches ]]
           { echo 'benches<<EOF'; echo "$benches"; echo 'EOF'; } >> "$GITHUB_OUTPUT"
+          # The benchmarks use mimalloc, which Valgrind DHAT can't see, so memory is measured on a second
+          # build that keeps the system allocator.
+          memory_benches=$(cargo build --release --benches --features criterion2/callgrind,system-allocator --message-format=json \
+            | jq -r 'select(.reason == "compiler-artifact" and .target.kind == ["bench"]) | .executable')
+          [[ -n $memory_benches ]]
+          { echo 'memory-benches<<EOF'; echo "$memory_benches"; echo 'EOF'; } >> "$GITHUB_OUTPUT"
 
       - name: Measure with Seabed
         uses: oxc-project/seabed/actions/criterion@e5cf7b2bdb10e717f4cffdea0cbfbd07fd138fa8
@@ -47,3 +53,11 @@ jobs:
           # and rayon's interleaving makes Valgrind's estimates differ from run to run.
           exclude: /parallel$
           tools: inscount valgrind
+
+      - name: Measure memory with Seabed
+        uses: oxc-project/seabed/actions/criterion@e5cf7b2bdb10e717f4cffdea0cbfbd07fd138fa8
+        with:
+          benchmarks: ${{ steps.build.outputs.memory-benches }}
+          # How much of the heap all of rayon's threads hold at once depends on how they interleave.
+          exclude: /parallel$
+          tools: memory
