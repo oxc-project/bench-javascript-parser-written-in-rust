@@ -32,6 +32,10 @@ doctest = false
 # test    = false
 # doctest = false
 
+[features]
+# Benchmarks use the system allocator instead of mimalloc, for measuring heap use with Valgrind DHAT.
+system-allocator = []
+
 [dependencies]
 oxc = "0.164.0"
 
