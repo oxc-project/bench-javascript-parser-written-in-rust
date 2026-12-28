@@ -37,7 +37,7 @@ doctest = false
 system-allocator = []
 
 [dependencies]
-oxc = "0.165.0"
+oxc = "0.165.1"
 
 swc_ecma_parser = { version = "48.1.1", features = ["typescript"] }
 swc_ecma_ast = "31.0.1"
