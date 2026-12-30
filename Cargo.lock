@@ -1184,9 +1184,9 @@ dependencies = [
 
 [[package]]
 name = "swc_ecma_parser"
-version = "48.1.1"
+version = "48.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2b352190f9cd75f6b7fb4eeb3db97d820961f2a7b40390e07080ba6af3dfa87e"
+checksum = "4ec7bb64adec78c132c4adb5e7538fa0d07290365b9cd8335695463335f7d1d1"
 dependencies = [
  "bitflags",
  "either",
